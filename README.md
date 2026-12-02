@@ -97,25 +97,6 @@ python sga/manage.py createsuperuser
 
 Acesse [http://127.0.0.1:8000/admin/](http://127.0.0.1:8000/admin/).
 
-## Configuração de ambiente
-
-| Variável | Finalidade |
-|---|---|
-| `DJANGO_DEBUG` | Controla o modo de depuração |
-| `DJANGO_SECRET_KEY` | Chave secreta da aplicação |
-| `DJANGO_ALLOWED_HOSTS` | Hosts permitidos, separados por vírgulas |
-
-O ambiente local possui valores padrão para desenvolvimento. Para publicação, configure uma chave privada, desative o modo de depuração e prepare um servidor WSGI/ASGI, HTTPS, banco de dados e armazenamento persistente de arquivos. O `runserver` não deve ser utilizado em produção.
-
-## Possíveis evoluções
-
-- Curtidas e sistema de seguidores;
-- Pesquisa de usuários;
-- Edição e exclusão de publicações;
-- Notificações;
-- Testes automatizados;
-- Deploy em ambiente de produção.
-
 ## Autor
 
 **Renan Rodrigues da Silva**
