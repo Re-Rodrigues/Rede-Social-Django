@@ -1,63 +1,126 @@
 # Rede Social
 
-Aplicação de rede social desenvolvida com Django. Usuários podem criar uma conta,
-publicar posts com imagens, comentar e editar seus perfis.
+> Conecte-se. Compartilhe. Descubra.
 
-## Requisitos
+![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![Django](https://img.shields.io/badge/Django-092E20?style=for-the-badge&logo=django&logoColor=white)
+![SQLite](https://img.shields.io/badge/SQLite-003B57?style=for-the-badge&logo=sqlite&logoColor=white)
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
 
-- Python 3.10 ou superior
-- pip
+## Sobre o projeto
 
-## Instalação local (Windows PowerShell)
+**Rede Social** é uma aplicação web full-stack desenvolvida com Python e Django, que permite aos usuários compartilhar publicações, interagir por meio de comentários e personalizar seus perfis.
 
-Na raiz do repositório:
+O projeto explora conceitos de desenvolvimento web, autenticação, modelagem de dados, persistência de informações e construção de interfaces responsivas, com uma identidade visual minimalista no estilo Clean Premium.
+
+## Funcionalidades
+
+- Cadastro, login e logout de usuários;
+- Feed de publicações;
+- Criação de publicações com título, descrição e imagem opcional;
+- Visualização individual de publicações e comentários;
+- Perfis personalizados com foto, biografia e informações pessoais;
+- Edição do próprio perfil;
+- Denúncia de perfis com registro do motivo;
+- Painel administrativo do Django;
+- Interface responsiva e mensagens de feedback.
+
+## Tecnologias utilizadas
+
+| Tecnologia | Finalidade |
+|---|---|
+| Python | Linguagem principal |
+| Django 4.2 | Backend, autenticação, rotas e ORM |
+| SQLite | Persistência de dados local |
+| Django Templates | Renderização das páginas no servidor |
+| HTML5 e CSS3 | Estrutura, identidade visual e responsividade |
+| Pillow | Suporte ao processamento de imagens |
+
+## Interface
+
+A identidade visual utiliza tons neutros, azul-petróleo, componentes reutilizáveis e espaçamentos consistentes. O feed possui navegação lateral, área de publicações e painel complementar, adaptados para diferentes tamanhos de tela.
+
+## Arquitetura
+
+A aplicação segue o padrão MVT (Model–View–Template) do Django, separando os modelos de dados, a lógica das requisições e a apresentação da interface.
+
+```text
+Rede-Social-Django/
+├── sga/
+│   ├── aplic/
+│   │   ├── migrations/
+│   │   ├── static/css/
+│   │   ├── templates/
+│   │   ├── admin.py
+│   │   ├── forms.py
+│   │   ├── models.py
+│   │   ├── signals.py
+│   │   ├── urls.py
+│   │   └── views.py
+│   ├── sga/
+│   │   ├── settings.py
+│   │   ├── urls.py
+│   │   ├── asgi.py
+│   │   └── wsgi.py
+│   └── manage.py
+├── requirements.txt
+└── README.md
+```
+
+## Executando localmente
+
+### Pré-requisitos
+
+- Python 3.10 ou superior, compatível com as dependências do projeto
+- pip e Git
+
+### Instalação (Windows PowerShell)
 
 ```powershell
+git clone https://github.com/Re-Rodrigues/Rede-Social-Django.git
+cd Rede-Social-Django
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
-python sga\manage.py migrate
-python sga\manage.py runserver
+python sga/manage.py migrate
+python sga/manage.py runserver
 ```
 
-A aplicação fica disponível em <http://127.0.0.1:8000/>.
+Acesse [http://127.0.0.1:8000/](http://127.0.0.1:8000/) no navegador.
 
-Para encerrar o servidor, use `Ctrl+C`. O banco SQLite e as imagens enviadas
-ficam em `sga/` e não são versionados.
-
-## Configuração
-
-O modo de desenvolvimento usa valores locais padrão. Para configurar o ambiente
-no PowerShell:
+### Painel administrativo
 
 ```powershell
-$env:DJANGO_DEBUG = "true"
-$env:DJANGO_SECRET_KEY = "uma-chave-local"
-$env:DJANGO_ALLOWED_HOSTS = "localhost,127.0.0.1"
+python sga/manage.py createsuperuser
 ```
 
-Gere uma chave para um ambiente próprio com:
+Acesse [http://127.0.0.1:8000/admin/](http://127.0.0.1:8000/admin/).
 
-```powershell
-python -c "from django.core.management.utils import get_random_secret_key; print(get_random_secret_key())"
-```
+## Configuração de ambiente
 
-Em ambientes publicados, defina `DJANGO_DEBUG=false`, uma `DJANGO_SECRET_KEY`
-privada e os domínios em `DJANGO_ALLOWED_HOSTS`. Não reutilize a chave de
-desenvolvimento. O servidor `runserver` e o SQLite são destinados ao
-desenvolvimento; uma implantação pública também precisa de servidor WSGI/ASGI,
-HTTPS, banco de dados e configuração de arquivos estáticos adequados.
+| Variável | Finalidade |
+|---|---|
+| `DJANGO_DEBUG` | Controla o modo de depuração |
+| `DJANGO_SECRET_KEY` | Chave secreta da aplicação |
+| `DJANGO_ALLOWED_HOSTS` | Hosts permitidos, separados por vírgulas |
 
-## Comandos úteis
+O ambiente local possui valores padrão para desenvolvimento. Para publicação, configure uma chave privada, desative o modo de depuração e prepare um servidor WSGI/ASGI, HTTPS, banco de dados e armazenamento persistente de arquivos. O `runserver` não deve ser utilizado em produção.
 
-```powershell
-python sga\manage.py check
-python sga\manage.py test
-```
+## Possíveis evoluções
 
-## Stack
+- Curtidas e sistema de seguidores;
+- Pesquisa de usuários;
+- Edição e exclusão de publicações;
+- Notificações;
+- Testes automatizados;
+- Deploy em ambiente de produção.
 
-- Python e Django
-- SQLite
-- Templates Django, CSS e HTML
-- Pillow para imagens
+## Autor
+
+**Renan Rodrigues da Silva**
+
+[![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Re-Rodrigues)
+
+---
+Projeto desenvolvido para estudo e aprimoramento de conhecimentos em desenvolvimento web full-stack.
