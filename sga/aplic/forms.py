@@ -1,7 +1,6 @@
 from django import forms
 from .models import Posts, Profile
 from django.contrib.auth.models import User
-from django.contrib.auth.forms import AuthenticationForm
 
 class PostForm(forms.ModelForm):
     class Meta:
@@ -31,9 +30,6 @@ class UserRegistrationForm(forms.ModelForm):
         if commit:
             user.save()
         return user
-
-class UserLoginForm(AuthenticationForm):
-    pass
 
 class ProfileForm(forms.ModelForm):
     class Meta:

@@ -1,159 +1,31 @@
 {% extends 'base.html' %}
-
 {% block title %}Criar Post{% endblock %}
-
 {% block content %}
-<!DOCTYPE html>
-<html lang="pt-br">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Criar Post</title>
-
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Arial', sans-serif;
-        }
-
-        body {
-            background-color: #f4f4f9;
-            color: #333;
-            font-size: 16px;
-        }
-
-        .page-container {
-            width: 100%;
-            max-width: 700px;
-            margin: 50px auto;
-            padding: 20px;
-            background-color: #fff;
-            border-radius: 8px;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-        }
-
-        h1 {
-            text-align: center;
-            color: #4a90e2;
-            margin-bottom: 20px;
-        }
-
-        .message-container {
-            background-color: #fddcdb;
-            color: #e74c3c;
-            border-radius: 8px;
-            padding: 15px;
-            text-align: center;
-            margin-bottom: 30px;
-        }
-
-        .message-container a {
-            color: #e74c3c;
-            text-decoration: underline;
-            font-weight: bold;
-        }
-
-        .form-container form {
-            display: flex;
-            flex-direction: column;
-            gap: 15px;
-        }
-
-        .form-container input, .form-container textarea {
-            width: 100%;
-            padding: 8px;
-            font-size: 14px;
-            border-radius: 4px;
-            border: 1px solid #ddd;
-            background-color: #f9f9f9;
-        }
-
-        .form-container input[type="file"] {
-            border: none;
-            background-color: transparent;
-        }
-
-        .form-container textarea {
-            resize: vertical;
-            height: 120px;
-        }
-
-        .submit-button {
-            padding: 10px 18px;
-            background-color: #4a90e2;
-            color: white;
-            border: none;
-            border-radius: 4px;
-            cursor: pointer;
-            font-size: 14px;
-            transition: background-color 0.3s ease;
-        }
-
-        .submit-button:hover {
-            background-color: #357ab7;
-        }
-
-        .view-post-link {
-            text-align: center;
-            margin-top: 20px;
-        }
-
-        .view-posts {
-            color: #4a90e2;
-            text-decoration: none;
-            font-weight: bold;
-        }
-
-        .view-posts:hover {
-            text-decoration: underline;
-        }
-
-        @media (max-width: 768px) {
-            .page-container {
-                margin: 20px;
-                padding: 15px;
-            }
-
-            .submit-button {
-                font-size: 14px;
-            }
-
-            .form-container textarea {
-                height: 100px;
-            }
-        }
-    </style>
-
-</head>
-<body>
-
-    {% if not user.is_authenticated %}
-    <div class="message-container">
-        <p>Você precisa estar logado para criar uma postagem.</p>
-        <a href="{% url 'login' %}">Clique aqui para fazer login</a>
-    </div>
-    {% else %}
-
-    <div class="page-container">
-        <h1>Criar Nova Postagem</h1>
-
-        <div class="form-container">
+<main class="rs-layout rs-form-layout">
+    <nav class="rs-sidebar" aria-label="Menu lateral">
+        {% include 'partials/sidebar_links.html' %}
+    </nav>
+    <section class="rs-feed">
+        <div class="rs-page-heading">
+            <h1>Nova publicação</h1>
+            <p>Compartilhe uma ideia com a comunidade.</p>
+        </div>
+        <div class="form-card card">
+        {% if not user.is_authenticated %}
+            <p>Você precisa entrar para criar uma publicação.</p>
+            <a class="button button-primary" href="{% url 'login' %}">Entrar</a>
+        {% else %}
             <form method="POST" enctype="multipart/form-data">
                 {% csrf_token %}
                 {{ form.as_p }}
-                <button type="submit" class="submit-button">Enviar Post</button>
+                <div class="form-actions">
+                    <a class="button button-secondary" href="{% url 'listar_posts' %}">Cancelar</a>
+                    <button type="submit" class="button button-primary">Publicar</button>
+                </div>
             </form>
+        {% endif %}
         </div>
-
-        <div class="view-post-link">
-            <a href="{% url 'listar_posts' %}" class="view-posts">Ver Postagens</a>
-        </div>
-    </div>
-
-    {% endif %}
-
-</body>
-</html>
+    </section>
+    {% include 'partials/side_panel.html' %}
+</main>
 {% endblock %}

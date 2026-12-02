@@ -1,39 +1,58 @@
 {% extends 'base.html' %}
 
 {% block title %}Meu Perfil{% endblock %}
-
-{% block head %}
-{% endblock %}
-
 {% block content %}
-    <h1>Meu Perfil</h1>
-
-    <div class="profile-info">
-        {% if profile.avatar %}
-            <img src="{{ profile.avatar.url }}" alt="Avatar" class="profile-avatar" />
-        {% else %}
-            <p>Sem foto de perfil</p>
-        {% endif %}
-
-        <div>
-            <p><strong>Nome:</strong> {{ profile.full_name }}</p>
-            <p><strong>Bio:</strong> {{ profile.bio }}</p>
-            <p><strong>Data de Nascimento:</strong> {{ profile.birth_date }}</p>
-            <p><strong>Localização:</strong> {{ profile.location }}</p>
+<main class="rs-layout">
+    <nav class="rs-sidebar" aria-label="Menu lateral">
+        {% include 'partials/sidebar_links.html' %}
+    </nav>
+    <section class="rs-feed">
+        <div class="rs-page-heading">
+            <h1>Perfil</h1>
         </div>
-    </div>
-
-    {% if is_owner %}
-        <div class="edit-btn-container">
-            <a href="{% url 'edit_profile' profile.user.username %}" class="edit-btn">Editar Perfil</a>
-        </div>
-    {% elif user.is_authenticated %}
-        <div class="edit-btn-container">
-            <form action="{% url 'report_profile' profile.user.username %}" method="POST">
-                {% csrf_token %}
-                <textarea name="reason" rows="4" placeholder="Descreva o motivo do report..." required></textarea>
-                <button type="submit" class="edit-btn" style="background-color: red;">Reportar Perfil</button>
-            </form>
-        </div>
-    {% endif %}
+        <section class="profile-card card">
+            <div class="profile-header">
+                <div class="profile-avatar">
+                    {% if profile.avatar %}
+                        <img src="{{ profile.avatar.url }}" alt="Avatar de {{ profile.user.username }}">
+                    {% else %}
+                        {{ profile.user.username|slice:':2'|upper }}
+                    {% endif %}
+                </div>
+                <div>
+                    <h2>{{ profile.full_name|default:profile.user.username }}</h2>
+                    <p class="muted">@{{ profile.user.username }}</p>
+                </div>
+            </div>
+            <dl class="profile-details">
+                <div>
+                    <dt>Biografia</dt>
+                    <dd>{{ profile.bio|default:"Este usuário ainda não escreveu uma biografia." }}</dd>
+                </div>
+                <div>
+                    <dt>Localização</dt>
+                    <dd>{{ profile.location|default:"Não informada" }}</dd>
+                </div>
+                <div>
+                    <dt>Data de nascimento</dt>
+                    <dd>{{ profile.birth_date|date:"d/m/Y"|default:"Não informada" }}</dd>
+                </div>
+            </dl>
+            {% if is_owner %}
+                <a class="button button-primary" href="{% url 'edit_profile' profile.user.username %}">Editar perfil</a>
+            {% elif user.is_authenticated %}
+                <details class="report-details">
+                    <summary>Reportar perfil</summary>
+                    <form action="{% url 'report_profile' profile.user.username %}" method="POST">
+                        {% csrf_token %}
+                        <label for="report-reason">Motivo do report</label>
+                        <textarea id="report-reason" name="reason" required></textarea>
+                        <button type="submit" class="button button-danger">Enviar report</button>
+                    </form>
+                </details>
+            {% endif %}
+        </section>
+    </section>
+    {% include 'partials/side_panel.html' %}
+</main>
 {% endblock %}

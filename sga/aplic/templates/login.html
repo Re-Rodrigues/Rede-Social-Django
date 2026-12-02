@@ -1,157 +1,30 @@
 
-
-<!DOCTYPE html>
-<html lang="pt-br">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login</title>
-    <style>
-        body {
-            font-family: 'Arial', sans-serif;
-            background-color: #f4f7fb;
-            color: #333;
-            margin: 0;
-            padding: 0;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
-        }
-
-        .login-container {
-            background-color: #fff;
-            padding: 40px;
-            border-radius: 10px;
-            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
-            width: 100%;
-            max-width: 400px;
-            text-align: center;
-        }
-
-        .login-container h2 {
-            margin-bottom: 20px;
-            font-size: 2em;
-            color: #333;
-        }
-
-        form {
-            display: flex;
-            flex-direction: column;
-            gap: 20px;
-        }
-
-        .form-group {
-            display: flex;
-            flex-direction: column;
-            align-items: flex-start;
-        }
-
-        .form-group label {
-            font-size: 1.1em;
-            margin-bottom: 5px;
-            color: #555;
-        }
-
-        .form-group input {
-            width: 100%;
-            padding: 10px;
-            border: 1px solid #ccc;
-            border-radius: 5px;
-            font-size: 1em;
-            transition: border-color 0.3s;
-        }
-
-        .form-group input:focus {
-            border-color: #1a73e8;
-            outline: none;
-        }
-
-        .btn {
-            background-color: #1a73e8;
-            color: white;
-            padding: 12px 20px;
-            border: none;
-            border-radius: 5px;
-            font-size: 1.2em;
-            cursor: pointer;
-            transition: background-color 0.3s, transform 0.3s;
-        }
-
-        .btn:hover {
-            background-color: #155ab8;
-            transform: scale(1.05);
-        }
-
-        .error-messages {
-            margin-top: 20px;
-            padding: 15px;
-            background-color: #f8d7da;
-            border: 1px solid #f5c6cb;
-            color: #721c24;
-            border-radius: 5px;
-            font-size: 1em;
-            list-style-type: none;
-        }
-
-        .error-messages ul {
-            padding: 0;
-        }
-
-        .error-messages li {
-            margin-bottom: 10px;
-        }
-
-        .link {
-            margin-top: 15px;
-            font-size: 1.1em;
-        }
-
-        .link a {
-            color: #1a73e8;
-            text-decoration: none;
-        }
-
-        .link a:hover {
-            text-decoration: underline;
-        }
-
-    </style>
-</head>
-<body>
-
-    <div class="login-container">
-        <h2>Login</h2>
-
+{% extends 'base.html' %}
+{% block title %}Entrar — Rede Social{% endblock %}
+{% block content %}
+<main class="auth-page">
+    <section class="auth-card card">
+        <a class="rs-brand auth-brand" href="{% url 'home' %}">
+            <span class="brand-symbol" aria-hidden="true"><span></span><span></span><span></span></span>
+            <span>Rede Social</span>
+        </a>
+        <div class="rs-page-heading auth-heading">
+            <h1>Entrar</h1>
+            <p>Use seu nome de usuário e senha.</p>
+        </div>
         <form method="POST">
             {% csrf_token %}
-
-            <div class="form-group">
-                <label for="username">Nome de Usuário</label>
-                <input type="text" id="username" name="username" placeholder="Digite seu nome de usuário" required>
-            </div>
-
-            <div class="form-group">
+            <p>
+                <label for="username">Nome de usuário</label>
+                <input type="text" id="username" name="username" autocomplete="username" required>
+            </p>
+            <p>
                 <label for="password">Senha</label>
-                <input type="password" id="password" name="password" placeholder="Digite sua senha" required>
-            </div>
-
-            <button type="submit" class="btn">Entrar</button>
+                <input type="password" id="password" name="password" autocomplete="current-password" required>
+            </p>
+            <button type="submit" class="button button-primary">Entrar</button>
         </form>
-
-        <div class="error-messages">
-            {% if messages %}
-                <ul>
-                    {% for message in messages %}
-                        <li>{{ message }}</li>
-                    {% endfor %}
-                </ul>
-            {% endif %}
-        </div>
-
-        <div class="link">
-            <p>Ainda não tem uma conta? <a href="{% url 'register' %}">Registre-se aqui</a></p>
-        </div>
-    </div>
-</body>
-</html>
+        <p class="auth-link">Ainda não tem conta? <a href="{% url 'register' %}">Criar agora</a></p>
+    </section>
+</main>
+{% endblock %}

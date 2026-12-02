@@ -1,37 +1,58 @@
 {% extends 'base.html' %}
 
 {% block title %}Detalhes da Postagem{% endblock %}
-
 {% block content %}
-<h1>{{ post.title }}</h1>
-<p>{{ post.description }}</p>
-
-{% if post.image %}
-    <img src="{{ post.image.url }}" alt="{{ post.title }}">
-{% endif %}
-
-<p>Criado em: {{ post.create_at }}</p>
-<p class="author">Postado por: {{ post.user.username }}</p>
-
-<h2>Comentários:</h2>
-<ul>
-    {% for comment in comments %}
-        <li>
-            <strong>{{ comment.user.username }}:</strong>
-            <p>{{ comment.content }}</p>
-        </li>
-    {% empty %}
-        <p>Nenhum comentário ainda.</p>
-    {% endfor %}
-</ul>
-
-{% if user.is_authenticated %}
-    <form method="POST" action="{% url 'add_comment' post.id %}">
-        {% csrf_token %}
-        <textarea name="content" required></textarea>
-        <button type="submit">Adicionar Comentário</button>
-    </form>
-{% else %}
-    <p>Você precisa estar <a href="{% url 'login' %}">logado</a> para comentar.</p>
-{% endif %}
+<main class="rs-layout rs-detail-layout">
+    <nav class="rs-sidebar" aria-label="Menu lateral">
+        {% include 'partials/sidebar_links.html' %}
+    </nav>
+    <section class="rs-feed">
+        <a class="back-link" href="{% url 'listar_posts' %}">← Voltar às publicações</a>
+        <article class="post-card detail-card">
+            <div class="post-author">
+                <a class="avatar" href="{% url 'profile' post.user.username %}">{{ post.user.username|slice:':2'|upper }}</a>
+                <div>
+                    <a class="author-name" href="{% url 'profile' post.user.username %}">
+                        {{ post.user.profile.full_name|default:post.user.username }}
+                    </a>
+                    <small>@{{ post.user.username }} · {{ post.create_at|timesince }}</small>
+                </div>
+            </div>
+            <div class="post-body">
+                <h1>{{ post.title }}</h1>
+                <p>{{ post.description }}</p>
+                {% if post.image %}
+                    <img class="detail-image" src="{{ post.image.url }}" alt="{{ post.title }}">
+                {% endif %}
+            </div>
+        </article>
+        <section class="comments-card card" aria-labelledby="comments-title">
+            <h2 id="comments-title">Comentários</h2>
+            {% for comment in comments %}
+                <div class="comment">
+                    <a class="avatar avatar-small" href="{% url 'profile' comment.user.username %}">
+                        {{ comment.user.username|slice:':2'|upper }}
+                    </a>
+                    <div>
+                        <strong>{{ comment.user.username }}</strong>
+                        <p>{{ comment.content }}</p>
+                    </div>
+                </div>
+            {% empty %}
+                <p class="muted">Nenhum comentário ainda.</p>
+            {% endfor %}
+            {% if user.is_authenticated %}
+                <form class="comment-form" method="POST" action="{% url 'add_comment' post.id %}">
+                    {% csrf_token %}
+                    <label for="comment-content">Adicionar comentário</label>
+                    <textarea id="comment-content" name="content" required></textarea>
+                    <button class="button button-primary" type="submit">Comentar</button>
+                </form>
+            {% else %}
+                <p class="muted"><a href="{% url 'login' %}">Entre</a> para participar da conversa.</p>
+            {% endif %}
+        </section>
+    </section>
+    {% include 'partials/side_panel.html' %}
+</main>
 {% endblock %}

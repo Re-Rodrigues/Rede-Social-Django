@@ -1,13 +1,27 @@
 {% extends 'base.html' %}
 
 {% block title %}Editar Perfil{% endblock %}
-
 {% block content %}
-  <h1>Editar Perfil de {{ profile.user.username }}</h1>
-
-  <form method="post" enctype="multipart/form-data">
-    {% csrf_token %}
-    {{ form.as_p }}
-    <button type="submit">Salvar alterações</button>
-</form>
+<main class="rs-layout rs-form-layout">
+    <nav class="rs-sidebar" aria-label="Menu lateral">
+        {% include 'partials/sidebar_links.html' %}
+    </nav>
+    <section class="rs-feed">
+        <div class="rs-page-heading">
+            <h1>Editar perfil</h1>
+            <p>Atualize suas informações públicas.</p>
+        </div>
+        <div class="form-card card">
+            <form method="post" enctype="multipart/form-data">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <div class="form-actions">
+                    <a class="button button-secondary" href="{% url 'profile' profile.user.username %}">Cancelar</a>
+                    <button type="submit" class="button button-primary">Salvar alterações</button>
+                </div>
+            </form>
+        </div>
+    </section>
+    {% include 'partials/side_panel.html' %}
+</main>
 {% endblock %}

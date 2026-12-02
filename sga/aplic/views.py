@@ -122,7 +122,7 @@ def edit_profile(request, username):
     else:
         form = ProfileForm(instance=profile)
 
-    return render(request, 'edit_profile.html', {'form': form})
+    return render(request, 'edit_profile.html', {'form': form, 'profile': profile})
 
 
 @login_required

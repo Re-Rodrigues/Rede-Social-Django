@@ -1,80 +1,28 @@
 {% extends 'base.html' %}
-
-{% block title %}Home{% endblock %}
-
+{% block title %}Início — Rede Social{% endblock %}
 {% block content %}
-<!DOCTYPE html>
-<html lang="pt-br">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Home</title>
-
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: Arial, sans-serif;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
-            background-color: #f0f0f0;
-        }
-
-        .container {
-            text-align: center;
-        }
-
-        h1 {
-            font-size: 2.5rem;
-            color: #333;
-            opacity: 0;
-            animation: fadeIn 2s forwards;
-        }
-
-        @keyframes fadeIn {
-            0% {
-                opacity: 0;
-            }
-            100% {
-                opacity: 1;
-            }
-        }
-
-        .buttons-container {
-            margin-top: 20px;
-        }
-
-        .button {
-            text-decoration: none;
-            padding: 10px 20px;
-            background-color: #4CAF50;
-            color: white;
-            font-size: 1rem;
-            border-radius: 5px;
-            transition: background-color 0.3s ease;
-        }
-
-        .button:hover {
-            background-color: #45a049;
-        }
-    </style>
-</head>
-<body>
-
-    <div class="container">
-        <h1>Bem-vindo à rede social</h1>
-
-        <div class="buttons-container">
-            <a href="{% url 'listar_posts' %}" class="button">Ver Postagens</a>
+<main class="rs-layout rs-home-layout">
+    <nav class="rs-sidebar" aria-label="Menu lateral">
+        {% include 'partials/sidebar_links.html' %}
+    </nav>
+    <section class="rs-feed">
+        <div class="rs-page-heading">
+            <span class="rs-kicker">Bem-vindo</span>
+            <h1>Rede Social</h1>
+            <p>Um espaço para compartilhar ideias e conversar com outras pessoas.</p>
         </div>
-    </div>
-
-</body>
-</html>
+        <div class="welcome-card">
+            <div>
+                <h2>O que você quer compartilhar hoje?</h2>
+                <p>Publique uma ideia, uma imagem ou uma novidade.</p>
+            </div>
+            {% if user.is_authenticated %}
+                <a class="button button-primary" href="{% url 'criar_post' %}">Nova publicação</a>
+            {% else %}
+                <a class="button button-primary" href="{% url 'login' %}">Entrar</a>
+            {% endif %}
+        </div>
+    </section>
+    {% include 'partials/side_panel.html' %}
+</main>
 {% endblock %}
