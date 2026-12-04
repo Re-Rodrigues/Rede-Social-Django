@@ -57,7 +57,10 @@ if not DEBUG:
         SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
         SECURE_SSL_REDIRECT = True
 
-DEMO_LOCAL_MEDIA = os.environ.get('DEMO_LOCAL_MEDIA', 'false').lower() in {'1', 'true', 'yes', 'on'}
+DEMO_LOCAL_MEDIA = os.environ.get(
+    'DEMO_LOCAL_MEDIA',
+    'false' if DEBUG else 'true',
+).strip().lower() in {'1', 'true', 'yes', 'on'}
 
 
 # Application definition

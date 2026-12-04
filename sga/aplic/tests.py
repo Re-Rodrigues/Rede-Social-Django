@@ -1,7 +1,10 @@
+import tempfile
+
 from django.core.files.uploadedfile import SimpleUploadedFile
 from django.test import TestCase
 from django.urls import reverse
 from django.contrib.auth.models import User
+from django.test import override_settings
 from PIL import Image
 from io import BytesIO
 
@@ -111,4 +114,70 @@ class ProfileAuthorizationTests(TestCase):
             response,
             reverse('profile', args=[self.owner.username]),
             fetch_redirect_response=False,
+        )
+
+
+@override_settings(DEBUG=False, DEMO_LOCAL_MEDIA=True)
+class ProductionMediaServingTests(TestCase):
+    def setUp(self):
+        self.owner = User.objects.create_user(username='publicador', password='senha123')
+        self.media_directory = tempfile.TemporaryDirectory()
+        media_settings = override_settings(MEDIA_ROOT=self.media_directory.name)
+        media_settings.enable()
+        self.addCleanup(media_settings.disable)
+        self.addCleanup(self.media_directory.cleanup)
+        self.client.login(username='publicador', password='senha123')
+
+    def assert_uploaded_image_is_served(self, url):
+        response = self.client.get(url)
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response['Content-Type'], 'image/jpeg')
+        try:
+            image_content = b''.join(response.streaming_content)
+        finally:
+            response.close()
+        self.assertTrue(image_content.startswith(b'\xff\xd8'))
+
+    def test_uploaded_post_image_is_saved_and_served_with_debug_disabled(self):
+        response = self.client.post(
+            reverse('criar_post'),
+            {
+                'title': 'Imagem teste',
+                'description': 'Publicacao com imagem',
+                'image': make_image(),
+            },
+        )
+        self.assertRedirects(response, reverse('listar_posts'))
+        post = Posts.objects.get(title='Imagem teste')
+
+        self.assertTrue(post.image.storage.exists(post.image.name))
+        self.assertTrue(post.image.name.startswith('images/'))
+        self.assert_uploaded_image_is_served(post.image.url)
+        self.assertContains(
+            self.client.get(reverse('listar_posts')),
+            post.image.url,
+        )
+
+    def test_uploaded_profile_photo_is_saved_and_served_with_debug_disabled(self):
+        profile = self.owner.profile
+        response = self.client.post(
+            reverse('edit_profile', args=[self.owner.username]),
+            {
+                'full_name': 'Publicador',
+                'bio': 'Perfil com imagem',
+                'avatar': make_image('avatar.jpg'),
+            },
+        )
+        self.assertRedirects(
+            response,
+            reverse('profile', args=[self.owner.username]),
+        )
+        profile.refresh_from_db()
+
+        self.assertTrue(profile.avatar.storage.exists(profile.avatar.name))
+        self.assertTrue(profile.avatar.name.startswith('profile_pics/'))
+        self.assert_uploaded_image_is_served(profile.avatar.url)
+        self.assertContains(
+            self.client.get(reverse('profile', args=[self.owner.username])),
+            profile.avatar.url,
         )

@@ -17,8 +17,8 @@ Including another URLconf
 
 from django.contrib import admin
 from django.urls import path, include, re_path
-from django.conf.urls.static import static
 from django.conf import settings
+from django.http import Http404
 from django.views.static import serve
 
 urlpatterns = [
@@ -26,13 +26,12 @@ urlpatterns = [
     path('', include('aplic.urls')),
 ]
 
-if settings.DEBUG:
-    urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
-elif settings.DEMO_LOCAL_MEDIA:
-    urlpatterns += [
-        re_path(
-            r'^media/(?P<path>.*)$',
-            serve,
-            {'document_root': settings.MEDIA_ROOT},
-        ),
-    ]
+def serve_uploaded_media(request, path):
+    if not (settings.DEBUG or settings.DEMO_LOCAL_MEDIA):
+        raise Http404
+    return serve(request, path, document_root=settings.MEDIA_ROOT)
+
+
+urlpatterns += [
+    re_path(r'^media/(?P<path>.*)$', serve_uploaded_media),
+]
