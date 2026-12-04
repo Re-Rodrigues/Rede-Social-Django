@@ -13,6 +13,7 @@ from django.contrib import messages
 from django.contrib.auth.models import User
 from .models import ProfileReport
 
+@login_required
 def criar_post(request):
     if request.method == 'POST':
         form = PostForm(request.POST, request.FILES)
@@ -79,10 +80,14 @@ def post_detail(request, id):
         'comments': comments,
     })
 
+@login_required
 def add_comment(request, id):
     if request.method == 'POST':
         post = get_object_or_404(Posts, id=id)
-        content = request.POST.get('content')
+        content = request.POST.get('content', '').strip()
+        if not content:
+            messages.error(request, "O comentário não pode estar vazio.")
+            return redirect('post_detail', id=id)
 
         Comment.objects.create(post=post, user=request.user, content=content)
 
@@ -92,10 +97,7 @@ def add_comment(request, id):
 
 @login_required
 def profile(request):
-    try:
-        profile = request.user.profile
-    except Profile.DoesNotExist:
-        return redirect('create_profile')
+    profile, _ = Profile.objects.get_or_create(user=request.user)
 
     return render(request, 'profile.html', {'profile': profile})
 
@@ -134,7 +136,7 @@ def report_profile(request, username):
         return redirect('profile', username=username)
 
     if request.method == 'POST':
-        reason = request.POST.get('reason')
+        reason = request.POST.get('reason', '').strip()
         if not reason.strip():
             messages.error(request, "Por favor, forneça um motivo para o report.")
             return redirect('profile', username=username)

@@ -31,7 +31,7 @@ O projeto explora conceitos de desenvolvimento web, autenticação, modelagem de
 | Tecnologia | Finalidade |
 |---|---|
 | Python | Linguagem principal |
-| Django 4.2 | Backend, autenticação, rotas e ORM |
+| Django 5.2 LTS | Backend, autenticação, rotas e ORM |
 | SQLite | Persistência de dados local |
 | Django Templates | Renderização das páginas no servidor |
 | HTML5 e CSS3 | Estrutura, identidade visual e responsividade |
@@ -96,6 +96,59 @@ python sga/manage.py createsuperuser
 ```
 
 Acesse [http://127.0.0.1:8000/admin/](http://127.0.0.1:8000/admin/).
+
+As variáveis podem ser exportadas no terminal ou configuradas no ambiente. O Django não
+lê `.env` automaticamente nesta implementação.
+
+```powershell
+$env:DJANGO_DEBUG="true"
+$env:DEMO_LOCAL_MEDIA="true"
+python sga/manage.py runserver
+```
+
+## Deploy no Render
+
+Crie manualmente um Web Service com os campos abaixo:
+
+| Campo | Valor |
+|---|---|
+| Name | rede-social-django (ou nome disponível) |
+| Runtime | Python 3 |
+| Branch | main |
+| Root Directory | vazio |
+| Instance Type | Free |
+| Build Command | `pip install -r requirements.txt && python sga/manage.py collectstatic --noinput` |
+| Start Command | `cd sga && python manage.py migrate --noinput && exec gunicorn sga.wsgi:application --bind 0.0.0.0:$PORT --workers 1 --threads 2` |
+| Health Check Path | `/` |
+
+Configure estas variáveis no dashboard do Render:
+
+```text
+DJANGO_DEBUG=false
+DJANGO_SECRET_KEY=<chave aleatória exclusiva>
+DEMO_LOCAL_MEDIA=true
+```
+
+`RENDER_EXTERNAL_HOSTNAME` é fornecido pelo Render. `DJANGO_ALLOWED_HOSTS` e
+`DJANGO_CSRF_TRUSTED_ORIGINS` são opcionais para domínio personalizado.
+
+Gere uma chave localmente para copiar ao dashboard:
+
+```bash
+python -c "from django.core.management.utils import get_random_secret_key; print(get_random_secret_key())"
+```
+
+Não grave essa chave no repositório.
+
+No plano Free, o banco SQLite e os arquivos enviados em `media/` são temporários. O
+serviço pode suspender por inatividade, demorar para iniciar e perder dados em
+reinicializações ou deploys. Consulte os limites atuais em
+[Render Free](https://render.com/docs/free) e
+[Deploy Django no Render](https://render.com/docs/deploy-django).
+
+Os arquivos enviados são públicos pela demonstração e devem ser considerados temporários.
+Para persistência real, a próxima evolução pode usar PostgreSQL externo, como Neon,
+e armazenamento externo de mídia, como Cloudinary.
 
 ## Autor
 
