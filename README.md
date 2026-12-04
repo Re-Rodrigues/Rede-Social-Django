@@ -120,15 +120,6 @@ python sga/manage.py createsuperuser
 
 Acesse [http://127.0.0.1:8000/admin/](http://127.0.0.1:8000/admin/).
 
-As variáveis podem ser exportadas no terminal ou configuradas no ambiente. O Django não
-lê `.env` automaticamente nesta implementação.
-
-```powershell
-$env:DJANGO_DEBUG="true"
-$env:DEMO_LOCAL_MEDIA="true"
-python sga/manage.py runserver
-```
-
 ## Autor
 
 **Renan Rodrigues da Silva**
