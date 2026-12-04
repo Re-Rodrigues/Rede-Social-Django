@@ -1,12 +1,35 @@
+<div align="center">
+
 # Rede Social
 
-> Conecte-se. Compartilhe. Descubra.
+**Conecte-se. Compartilhe. Descubra.**
+
+Aplicação web full-stack de rede social desenvolvida com Python e Django.
 
 ![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
 ![Django](https://img.shields.io/badge/Django-092E20?style=for-the-badge&logo=django&logoColor=white)
 ![SQLite](https://img.shields.io/badge/SQLite-003B57?style=for-the-badge&logo=sqlite&logoColor=white)
 ![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
 ![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
+![Render](https://img.shields.io/badge/Render-000000?style=for-the-badge&logo=render&logoColor=white)
+
+[![Acessar aplicação](https://img.shields.io/badge/ACESSAR_APLICAÇÃO-0F766E?style=for-the-badge&logo=googlechrome&logoColor=white)](https://rede-social-django.onrender.com)
+
+[Sobre o projeto](#sobre-o-projeto) • [Funcionalidades](#funcionalidades) • [Como executar](#executando-localmente) • [Deploy](#deploy-no-render)
+
+</div>
+
+---
+
+## Demonstração online
+
+**[rede-social-django.onrender.com](https://rede-social-django.onrender.com)**
+
+Crie uma conta e explore o feed, as publicações e os perfis diretamente pelo navegador.
+
+> A aplicação utiliza o plano gratuito do Render. O primeiro acesso após um período de inatividade pode demorar cerca de um minuto. Os dados e uploads da demonstração são temporários.
+
+---
 
 ## Sobre o projeto
 
